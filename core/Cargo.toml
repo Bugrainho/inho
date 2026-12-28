@@ -1,0 +1,15 @@
+[package]
+name = "inho-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+# iPhone'da sistemin SQLite'i kullanilir; testlerde gomulu surum derlenir.
+[target.'cfg(target_os = "ios")'.dependencies]
+rusqlite = "0.37"
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https: data: blob:; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>INHO</title>
+<style>
+:root{color-scheme:light dark;--bg:#F1F3F4;--surface:#fff;--sunk:#E8EAED;--text:#202124;--dim:#5F6368;--line:#DADCE0;--accent:#1A73E8;--on:#fff;--bad:#C5221F;--safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);--kb:0px}
+@media(prefers-color-scheme:dark){:root{--bg:#202124;--surface:#303134;--sunk:#292A2D;--text:#E8EAED;--dim:#9AA0A6;--line:#3C4043;--accent:#8AB4F8;--on:#202124;--bad:#F28B82}}
+:root.private{--bg:#17151F;--surface:#2A2638;--sunk:#1F1C2A;--text:#EAE6F5;--dim:#A59FB8;--line:#3B3650;--accent:#B9A5F5;--on:#17151F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:transparent}
+body{font:16px/1.35 -apple-system,system-ui,sans-serif;color:var(--text);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit}
+button:active{opacity:.55}button:disabled{opacity:.3}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--bg);border-radius:8px;height:44px;padding:0 12px;width:100%;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#top{background:var(--bg);padding:calc(var(--safe-t) + 6px) 10px 6px;border-bottom:1px solid var(--line);position:relative}
+#pill{display:flex;align-items:center;height:42px;background:var(--surface);border-radius:10px;border:1px solid var(--line);width:100%}
+#pill .host{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:100%;display:flex;align-items:center;gap:8px;padding-left:12px}
+#pill .host span{overflow:hidden;text-overflow:ellipsis}#pill .host svg{width:16px;height:16px;color:var(--dim)}
+#pill .warn{color:var(--bad);font-size:13px;flex:none}
+#pill>button.ic{width:44px;height:42px;display:grid;place-items:center;color:var(--dim)}#pill>button.on{color:var(--accent)}#pill button.on svg{fill:currentColor}
+#pill .ic svg{width:21px;height:21px}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;transition:width .25s,opacity .3s}
+#bar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px -10px -2px;padding:0 10px}
+#bar button{display:flex;gap:6px;align-items:center;font-size:13px;height:32px;padding:0 9px;border-radius:7px;white-space:nowrap;max-width:150px}
+#bar button span{overflow:hidden;text-overflow:ellipsis}
+#mid{flex:1;min-height:0;position:relative}
+#strip{background:var(--text);color:var(--bg);font-size:14px;height:40px;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:60}
+#bot{background:var(--bg);border-top:1px solid var(--line);display:flex;padding:0 6px var(--safe-b)}
+#bot button{flex:1;height:50px;display:grid;place-items:center}
+.count{min-width:22px;height:22px;border:1.8px solid currentColor;border-radius:6px;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 3px}
+.fill{position:absolute;inset:0;overflow-y:auto;background:var(--bg)}
+/* yeni sekme */
+.ntp{display:flex;flex-direction:column;align-items:center;padding:11vh 20px 24px;background-size:cover;background-position:center}
+.ntp>*{position:relative;width:100%;max-width:440px}
+.ntp .ghost{position:absolute;width:150vw;max-width:none;left:22vw;bottom:-46vw;opacity:.045;pointer-events:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px}.mark{width:40px;height:40px;flex:none}.brand .mark{width:46px;height:46px}.brand .word{height:26px}
+.search{display:flex;align-items:center;gap:10px;height:52px;border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:0 16px;margin-top:34px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;margin-top:30px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;min-width:0;touch-action:pan-y}
+.sc>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .fav{width:52px;height:52px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:20px}.sc .fav img{width:28px;height:28px}
+.links{display:flex;margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+.links button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--dim);padding:6px 0}
+.onimg{color:#fff;text-shadow:0 1px 3px #000a}.onimg .links{border-color:#fff5}.onimg .links button{color:#fff}.onimg .search,.onimg .fav{text-shadow:none}.onimg .fav{color:var(--text)}
+.fav{width:28px;height:28px;border-radius:7px;background:var(--sunk);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--dim);flex:none;overflow:hidden}
+.fav img{width:20px;height:20px;border-radius:4px;object-fit:contain}
+#bar .fav{width:18px;height:18px;font-size:10px;border-radius:4px}#bar .fav img{width:16px;height:16px}
+.msg{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 28px 10vh}
+.msg svg.i{width:44px;height:44px;color:var(--dim);stroke-width:1.4}.msg h1{font-size:22px;font-weight:600;text-wrap:balance}.msg p{color:var(--dim);max-width:42ch}.msg small{color:var(--dim)}
+.btn{height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:var(--sunk);color:var(--text)}.btn.bad{background:none;color:var(--bad)}
+.btns{display:flex;gap:10px;margin-top:8px}
+/* tam ekran paneller */
+.page{position:absolute;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:var(--safe-t)}
+.head{display:flex;align-items:center;min-height:54px;padding:0 16px;gap:16px}.head h1{font-size:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head button,.link{color:var(--accent);height:44px;padding:0 2px}.link.bad{color:var(--bad)}
+.body{flex:1;overflow-y:auto;padding:0 16px calc(var(--safe-b) + 24px)}
+.find{margin-bottom:10px;background:var(--surface)}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);width:100%;touch-action:pan-y}
+.row .t{flex:1;min-width:0}.row .t b{font-weight:400;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .t i{font-style:normal;font-size:13px;color:var(--dim);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row>.ic{width:40px;height:44px;display:grid;place-items:center;color:var(--dim)}.row>.ic svg{width:20px;height:20px}
+.row time{font-size:13px;color:var(--dim)}
+.sec{font-size:13px;color:var(--dim);font-weight:600;padding:22px 0 6px}
+.empty{color:var(--dim);padding:32px 0;max-width:34ch}
+.meter{height:3px;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden}.meter div{height:100%;background:var(--accent)}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .15s}.sw.on{background:var(--accent)}.sw.on::after{transform:translateX(18px)}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:3px;flex:1}.seg button,.head .seg button{color:var(--text);flex:1;height:36px;border-radius:7px;text-align:center;font-size:14px}.seg .on{background:var(--surface);font-weight:600}
+.dots{display:flex;gap:6px}.dots button{width:36px;height:44px;display:grid;place-items:center}.dots i{width:24px;height:24px;border-radius:50%;display:block}.dots .on i{outline:2px solid var(--text);outline-offset:2px}
+/* sekme seçici */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;height:210px;display:flex;flex-direction:column;touch-action:pan-y;position:relative}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card header{display:flex;align-items:center;gap:7px;padding-left:9px;height:38px;font-size:13px}.card header span:not(.fav){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card header .fav{width:18px;height:18px;font-size:10px;border-radius:4px}.card header .fav img{width:16px;height:16px}
+.card header button{width:38px;height:38px;display:grid;place-items:center;color:var(--dim)}.card header svg{width:16px;height:16px}
+.card .shot{flex:1;background:var(--sunk) top/cover no-repeat;display:grid;place-items:center;font-size:12.5px;color:var(--dim);min-width:0;padding:0 8px;overflow:hidden}.card .shot .mark{width:34px;opacity:.7}
+.lift{z-index:5;opacity:.92;transform:scale(1.04);box-shadow:0 6px 18px #0005!important}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:4px 16px calc(var(--safe-b) + 4px);border-top:1px solid var(--line)}.foot button{min-width:80px;height:46px;color:var(--accent)}.foot button:last-child{text-align:right}.foot button svg{margin:auto}
+/* alt pencereler */
+#scrim{position:absolute;inset:0;background:#0007;z-index:40}
+.sheet{position:absolute;left:0;right:0;bottom:var(--kb);z-index:41;background:var(--bg);border-radius:14px 14px 0 0;padding:8px 16px calc(var(--safe-b) + 14px);max-height:82%;overflow-y:auto;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sheet h2{font-size:17px;font-weight:600;padding:10px 0 12px;overflow-wrap:anywhere}.sheet p{color:var(--dim);font-size:14px;padding-bottom:8px}
+.item{display:flex;align-items:center;gap:14px;width:100%;min-height:48px}.item svg{color:var(--dim);width:22px;height:22px}.item.bad{color:var(--bad)}.item.bad svg{color:inherit}.item>span:first-of-type{flex:1}
+.item+.rule,.rule{height:1px;background:var(--line);margin:4px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 0 8px}.quick button{background:var(--sunk);border-radius:10px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px}.quick svg{width:22px;height:22px}
+.step{display:flex;align-items:center;background:var(--sunk);border-radius:9px}.step button{width:46px;height:38px;text-align:center;font-size:20px}.step b{width:52px;text-align:center;font-weight:500;font-size:14px}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:12px}label input,label select{margin-top:5px;font-size:16px;color:var(--text);background:var(--surface)}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+#edit{background:var(--bg);position:absolute;inset:0;z-index:30;padding:calc(var(--safe-t) + 6px) 10px 0;display:flex;flex-direction:column}
+#edit .r{display:flex;gap:12px;align-items:center}#edit input{height:42px;background:var(--surface);border-radius:10px}#edit ul{list-style:none;padding:6px 4px;overflow-y:auto;flex:1;margin-bottom:var(--kb)}
+#edit .row.sel{background:var(--sunk);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><div id="mid"></div><div id="strip" hidden></div><div id="bot"></div></div>
+<div id="layers"></div>
+<script>
+'use strict';
+const P={
+ lock:'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z',back:'M15 5l-7 7 7 7',fwd:'M9 5l7 7-7 7',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',
+ dots:'M5 12h.01M12 12h.01M19 12h.01',reload:'M19 12a7 7 0 1 1-2.1-5M19 4v4h-4',star:'M12 4l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z',
+ find:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',down:'M12 4v11M7 11l5 5 5-5M5 20h14',
+ gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM9 19.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z',
+ mask:'M3 10h18M6 10l1.5-5h9L18 10M7.5 19a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM16.500 19a2.700 2.700 0 1 0 0-5.400 2.700 2.700 0 0 0 0 5.400zM10.200 16q1.800-1 3.600 0',
+ share:'M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1',print:'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z',desk:'M3 5h18v11H3zM9 20h6M12 16v4',undo:'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3',
+ home:'M4 11l8-7 8 7M6 10v10h12V10',folder:'M3 6h6l2 2h10v11H3z',edit:'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',pin:'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
+ copy:'M8 8h12v12H8zM16 8V4H4v12h4',link:'M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700L12 17',cloud:'M4 4l16 16M7 18h10M8 8.500A5 5 0 0 0 7 18M11 6a5 5 0 0 1 6 5 3.500 3.500 0 0 1 2.500 6',
+ pause:'M9 6v12M15 6v12',play:'M8 5l11 7-11 7z',file:'M6 3h8l4 4v14H6zM14 3v4h4',tabs:'M4 8h12v12H4zM8 8V4h12v12h-4',warn:'M12 4l9 16H3zM12 10v5M12 17.500h.01'};
+const $=s=>document.querySelector(s);
+// Metinler her zaman metin düğümü olarak eklenir; site başlıkları HTML sayılmaz.
+function h(tag,p,...kids){const e=document.createElement(tag);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k==='on')e.onclick=v;else if(k==='style')Object.assign(e.style,v);else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return e}
+const NS='http://www.w3.org/2000/svg';
+function svg(cls,box,html){/* html burada yalnızca sabit çizimlerdir */const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',box);s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');s.innerHTML=html;return s}
+const ic=n=>svg('i','0 0 24 24','<path d="'+P[n]+'"/>');
+const mark=(c='mark')=>svg(c,'0 0 48 48','<path d="M21.500 6.500v37a18.500 18.500 0 0 1 0-37z" fill="currentColor"/><path d="M26.500 4.500a18.500 18.500 0 0 1 0 37z" style="fill:var(--accent)"/>');
+const word=()=>svg('word','0 0 118 26','<g fill="none" stroke="currentColor" stroke-width="3.400"><path d="M3 2v22M20 24V3l18 20V2M55 2v22M73 2v22M55 13h18"/><circle cx="102" cy="13" r="10.500"/></g>');
+const btn=(n,label,on,o={})=>h('button',{className:'ic '+(o.cls||''),'aria-label':label,on,disabled:o.off},ic(n));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u||''}};
+function fav(x){const l=(x.title||host(x.url)||'?').trim()[0]||'?',b=h('span',{className:'fav'});const letter=()=>b.replaceChildren(l.toLocaleUpperCase('tr'));
+ if(x.icon&&/^https:/.test(x.icon)){const m=h('img',{alt:'',decoding:'async'});m.onerror=letter;m.src=x.icon;b.append(m)}else letter();return b}
+
+// ---- köprü
+const native=window.webkit?.messageHandlers?.inho,wait=new Map();let seq=0;
+function call(cmd,args={}){const n=++seq;
+ if(native)return new Promise((ok,no)=>{wait.set(n,[ok,no]);native.postMessage(JSON.stringify({n,cmd,args}))});
+ return fetch('/rpc',{method:'POST',body:JSON.stringify({cmd,args})}).then(r=>r.json()).then(r=>{INHO.state(r.state);if('err'in r)throw r.err;return r.ok})}
+const run=(c,a)=>call(c,a).catch(e=>INHO.toast(String(e)));
+let S=null,cur=null,bms={items:[],folders:[]},shots={},live={},ntpKey='',bg='',layers=[],stripT;
+window.INHO={
+ reply(n,ok,v){const w=wait.get(n);wait.delete(n);w&&w[ok?0:1](v)},
+ state(s){S=s;cur=s.tabs.find(t=>t.id===s.active);render()},
+ thumb(id,d){shots[id]=d;layers.forEach(l=>l.thumb&&l.thumb(id))},
+ progress(l){live=Object.fromEntries(l.map(d=>[d.id,d]));layers.forEach(x=>x.progress&&x.progress())},
+ downloads(){layers.forEach(x=>x.downloads&&x.downloads())},
+ toast(m){const s=$('#strip');s.textContent=m;s.hidden=false;clearTimeout(stripT);stripT=setTimeout(()=>{s.hidden=true;layout()},2600);layout()}};
+let lastLayout='';
+function layout(){const top=$('#top').offsetHeight,bottom=$('#bot').offsetHeight+$('#strip').offsetHeight,o={top,bottom,overlay:layers.length>0},k=JSON.stringify(o);if(k!==lastLayout){lastLayout=k;native&&call('layout',o)}}
+addEventListener('resize',()=>{lastLayout='';layout()});
+visualViewport?.addEventListener('resize',()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-visualViewport.height)+'px');scrollTo(0,0)});
+
+// ---- katmanlar
+function open(el,extra={}){const l={el,...extra};layers.push(l);$('#layers').append(...[].concat(el));layout();return l}
+function close(l=layers.at(-1)){if(!l)return;layers=layers.filter(x=>x!==l);[].concat(l.el).forEach(e=>e.remove());l.closed&&l.closed();layout()}
+const closeAll=()=>{while(layers.length)close()};
+function sheet(...kids){let l;const s=h('div',{id:'scrim',on:()=>close(l)}),b=h('div',{className:'sheet',role:'dialog'},...kids);l=open([s,b]);return l}
+const item=(i,t,on,o={})=>h('button',{className:'item '+(o.bad?'bad':''),disabled:o.off,on},i&&ic(i),h('span',{},t),o.end);
+const act=f=>()=>{close();f()};
+function confirmSheet(title,text,ok,f){sheet(h('h2',{},title),text&&h('p',{},text),h('div',{className:'btns'},h('button',{className:'btn alt',on:()=>close()},'Vazgeç'),h('button',{className:'btn bad',on:act(f)},ok)))}
+function page(title,right){const body=h('div',{className:'body'}),head=h('div',{className:'head'},h('h1',{},title),right,h('button',{on:()=>close(l)},'Bitti')),el=h('section',{className:'page','aria-label':title},head,body);const l=open(el);l.body=body;l.head=head;return l}
+const go=u=>{closeAll();run('nav',{input:u})};
+const newTab=(url,o={})=>run('tabNew',{url,...o});
+
+/* Basılı tutunca kaldırır: sürüklenirse sıralar, bırakılırsa menü açar. */
+function sortable(box,sel,done,menu){let t,el,lifted=0,moved=0,sx,sy,pid;
+ const end=()=>{clearTimeout(t);if(el){el.classList.remove('lift');if(lifted){const e=el;addEventListener('click',x=>{x.stopPropagation();x.preventDefault()},{capture:true,once:true});setTimeout(()=>dispatchEvent(new Event('click')),60);moved?done([...box.querySelectorAll(sel)].map(x=>+x.dataset.id).filter(Boolean)):setTimeout(()=>menu(+e.dataset.id),0)}}el=null;lifted=0};
+ box.addEventListener('pointerdown',e=>{const c=e.target.closest(sel);if(!c||!c.dataset.id||e.button)return;el=c;sx=e.clientX;sy=e.clientY;moved=0;pid=e.pointerId;t=setTimeout(()=>{lifted=1;c.classList.add('lift')},380)});
+ box.addEventListener('pointermove',e=>{if(!el)return;const d=Math.hypot(e.clientX-sx,e.clientY-sy);if(!lifted){if(d>9){clearTimeout(t);el=null}return}if(d>9)moved=1;const o=document.elementFromPoint(e.clientX,e.clientY)?.closest(sel);if(moved&&o&&o!==el&&o.dataset.id&&o.parentNode===el.parentNode){const a=[...el.parentNode.children];a.indexOf(o)>a.indexOf(el)?o.after(el):o.before(el)}});
+ box.addEventListener('touchmove',e=>{if(lifted)e.preventDefault()},{passive:false});
+ box.addEventListener('pointerup',end);box.addEventListener('pointercancel',()=>{clearTimeout(t);el&&el.classList.remove('lift');el=null;lifted=0});box.addEventListener('contextmenu',e=>e.preventDefault())}
+
+// ---- ana ekran
+const ACC={mavi:['#1A73E8','#8AB4F8'],yesil:['#137A4B','#81C995'],turuncu:['#B8500A','#FCAD70'],pembe:['#B4236A','#FF8BCB'],gri:['#4A5058','#C4C9D0']};
+const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener('change',()=>S&&render());
+function render(){if(!cur)return;const r=document.documentElement,st=S.settings;r.classList.toggle('private',cur.private);
+ const a=!cur.private&&ACC[st.accent];if(a)r.style.setProperty('--accent',a[+dark.matches]);else r.style.removeProperty('--accent');
+ const web=!!cur.url,secure=/^https:/.test(cur.url),plain=/^http:/.test(cur.url),pr=cur.loading&&web;
+ const pill=h('div',{id:'pill'},h('button',{className:'host',on:edit,'aria-label':'Adres çubuğu'},cur.private?ic('mask'):web?(secure&&!cur.error?ic('lock'):null):ic('find'),plain&&h('span',{className:'warn'},'Güvenli değil'),h('span',{style:{color:web?'':'var(--dim)'}},web?(cur.url==='about:blank'?'Açılıyor':host(cur.url)):'Ara veya adres yaz')),
+  web&&btn('star',S.bookmark?'Yer imini düzenle':'Yer imi ekle',editBookmark,{cls:S.bookmark?'on':''}),web&&btn(pr?'x':'reload',pr?'Durdur':'Yenile',()=>run(pr?'stop':'reload')));
+ const prog=$('#prog')||h('div',{id:'prog'});prog.style.width=pr?Math.max(8,cur.progress*100)+'%':'100%';prog.style.opacity=pr?1:0;
+ const bar=st.bar==='1'&&!cur.private&&bms.items.some(b=>!b.folder)&&h('div',{id:'bar'},bms.items.filter(b=>!b.folder).map(b=>h('button',{on:()=>go(b.url)},fav(b),h('span',{},b.title))));
+ const sc=$('#bar')?.scrollLeft;$('#top').replaceChildren(pill,...(bar?[bar]:[]),prog);if(bar&&sc)bar.scrollLeft=sc;
+ const n=S.tabs.filter(t=>t.private===cur.private).length;
+ $('#bot').replaceChildren(btn('back','Geri',()=>run('back'),{off:!cur.back&&!cur.error}),btn('fwd','İleri',()=>run('forward'),{off:!cur.forward}),btn('plus','Yeni sekme',()=>newTab('',{private:cur.private})),h('button',{'aria-label':n+' sekme',on:switcher},h('span',{className:'count'},n>99?'99+':n)),btn('dots','Menü',menu));
+ const key=JSON.stringify([cur.id,cur.url&&!cur.error?1:0,cur.error,cur.private,st.bg,st.bgColor,bg.length,cur.error&&cur.url]);
+ if(key!==ntpKey){ntpKey=key;$('#mid').replaceChildren(...(cur.error?[errorView()]:web?(native?[]:[h('div',{className:'fill msg'},h('h1',{},host(cur.url)),h('p',{},'Bilgisayar önizlemesi web sayfası göstermez.'))]):[ntp()]))}
+ layers.forEach(l=>l.state&&l.state());layout()}
+
+function ntp(){
+ if(cur.private)return h('div',{className:'fill msg'},ic('mask'),h('h1',{},'Gizli sekmedesin'),h('p',{},'Bu sekmede gezdiğin sayfalar geçmişe yazılmaz. Çerezler ve site verileri, son gizli sekme kapanınca silinir.'),h('p',{},'İndirdiğin dosyalar ve eklediğin yer imleri kalır. Gizli mod seni ziyaret ettiğin sitelerden, okul veya iş ağından ve internet sağlayıcından gizlemez.'));
+ const st=S.settings,img=st.bg==='image'&&bg,col=st.bg==='color';
+ const g=h('div',{className:'grid'}),el=h('div',{className:'fill ntp '+(img||col?'onimg':'')},!img&&!col&&mark('ghost'),h('div',{className:'brand'},mark(),word()),h('button',{className:'search',on:edit},ic('find'),'Ara veya adres yaz'),g,
+  h('div',{className:'links'},[['star','Yer imleri',bookmarks],['clock','Geçmiş',history_],['down','İndirmeler',downloads],['gear','Ayarlar',settings]].map(([i,t,f])=>h('button',{on:()=>f()},ic(i),t))));
+ if(img)el.style.backgroundImage='linear-gradient(#0004,#0004),url("'+bg+'")';if(col)el.style.background=st.bgColor;
+ let list=[];const fill=()=>run('scList').then(l=>{list=l||[];g.replaceChildren(...list.map(s=>h('button',{className:'sc','data-id':s.id,on:()=>go(s.url)},fav(s),h('span',{},s.title))),h('button',{className:'sc',on:()=>shortcut()},h('span',{className:'fav'},ic('plus')),h('span',{},'Ekle')))});
+ sortable(g,'.sc',ids=>run('scOrder',{ids}).then(fill),id=>{const s=list.find(x=>x.id===id);sheet(h('h2',{},s.title),item('tabs','Yeni sekmede aç',act(()=>newTab(s.url))),item('edit','Düzenle',act(()=>shortcut(s))),item('trash','Sil',act(()=>run('scDelete',{id}).then(fill)),{bad:1}))});
+ el.refill=fill;fill();return el}
+const refill=()=>$('.ntp')?.refill();
+function shortcut(s={}){form(s.id?'Kısayolu düzenle':'Kısayol ekle',[['title','Site adı',s.title],['url','Adres',s.url,'url']],v=>call('scSave',{...v,id:s.id}).then(refill))}
+
+const ERR={offline:['cloud','İnternet bağlantısı yok','Wi-Fi veya mobil veri bağlantını kontrol edip yeniden dene.'],dns:['find','Bu site bulunamadı','Adresi doğru yazdığından emin ol. Site kapanmış da olabilir.'],timeout:['clock','Site yanıt vermedi','Sayfa çok uzun sürdüğü için yükleme durduruldu.'],cert:['warn','Bu bağlantı güvenli değil','Sitenin güvenlik sertifikası doğrulanamadı. Bilgilerinin çalınmaması için sayfa açılmadı.'],crash:['warn','Bu sekme durdu','Sayfa iki kez üst üste kapandı. Diğer sekmelerin etkilenmedi.'],bad:['warn','Bu adres açılamadı','Adres geçerli görünmüyor.'],load:['warn','Sayfa yüklenemedi','Sorun sitede ya da bağlantında olabilir.']};
+function errorView(){const e=cur.error,[i,t,p]=ERR[e.kind]||ERR.load,alt=/^https:/.test(cur.url)&&(e.kind==='load'||e.kind==='timeout');
+ return h('div',{className:'fill msg'},ic(i),h('h1',{},t),h('p',{},p),h('small',{},host(cur.url)+(e.detail?' ('+e.detail+')':'')),h('div',{className:'btns'},h('button',{className:'btn',on:()=>run('reload')},'Yeniden dene'),alt&&h('button',{className:'btn alt',on:()=>go(cur.url.replace(/^https:/,'http:'))},'Güvensiz (http) dene')))}
+
+// ---- adres çubuğu
+function edit(){let items=[],sel=-1,tok=0;
+ const inp=h('input',{type:'text',value:cur.url==='about:blank'?'':cur.url,placeholder:'Ara veya adres yaz',autocapitalize:'off',autocomplete:'off',spellcheck:false,enterkeyhint:'go','aria-label':'Adres veya arama'});inp.setAttribute('autocorrect','off');inp.setAttribute('inputmode','web-search');
+ const ul=h('ul',{}),el=h('div',{id:'edit'},h('div',{className:'r'},inp,h('button',{className:'link',on:()=>close(l)},'Vazgeç')),ul);
+ const pick=x=>{if(!x)return go(inp.value);if(x.kind==='tab'){closeAll();run('tabSelect',{id:x.id})}else go(x.url)};
+ const paint=()=>ul.replaceChildren(...items.map((x,i)=>h('li',{},h('button',{className:'row '+(i===sel?'sel':''),on:()=>x.kind==='q'?go(x.url):pick(x)},x.kind==='q'?ic(x.direct?'link':'find'):x.kind==='tab'?ic('tabs'):x.kind==='bookmark'?ic('star'):ic('clock'),h('span',{className:'t'},h('b',{},x.title||host(x.url)),x.kind!=='q'&&h('i',{},x.kind==='tab'?'Açık sekmeye geç':x.url))))));
+ const ask=async()=>{const q=inp.value.trim(),n=++tok;sel=-1;if(!q||q===cur.url){items=[];return paint()}const r=await run('suggest',{q});if(n!==tok||!r)return;items=[{kind:'q',title:q,url:q,direct:r.direct},...r.items.filter(x=>x.url!==r.direct)];paint()};
+ inp.oninput=ask;inp.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();if(inp.value.trim())sel>0?pick(items[sel]):go(inp.value)}else if(e.key==='Escape')close(l);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(items.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;paint()}}};
+ const l=open(el);inp.focus();inp.select()}
+
+// ---- menü
+function menu(){const web=!!cur.url&&!cur.error,z=h('b',{},''),pct=()=>z.textContent=Math.round((cur.zoom||1)*100)+'%';pct();
+ const zoom=d=>{const v=Math.min(3,Math.max(.5,Math.round((cur.zoom+d)*10)/10));cur.zoom=v;pct();run('zoom',{value:v})};
+ sheet(h('div',{className:'quick'},[['star','Yer imleri',bookmarks],['clock','Geçmiş',history_],['down','İndirmeler',downloads],['gear','Ayarlar',settings]].map(([i,t,f])=>h('button',{on:act(()=>f())},ic(i),t))),
+  item('plus','Yeni sekme',act(()=>newTab(''))),item('mask','Yeni gizli sekme',act(()=>newTab('',{private:true}))),item('undo','Kapatılan sekmeyi aç',act(()=>run('tabReopen')),{off:!S.closed}),item('home','Ana sayfa',act(()=>run('home'))),
+  web&&[h('div',{className:'rule'}),item('share','Paylaş',act(()=>run('share'))),item('link','Bağlantıyı kopyala',act(()=>run('copy',{text:cur.url}).then(()=>INHO.toast('Bağlantı kopyalandı')))),item('find','Sayfada bul',act(()=>run('find'))),
+  h('div',{className:'item'},ic('edit'),h('span',{},'Yakınlaştırma'),h('div',{className:'step'},h('button',{'aria-label':'Küçült',on:()=>zoom(-.1)},'−'),z,h('button',{'aria-label':'Büyüt',on:()=>zoom(.1)},'+'))),
+  item('desk',cur.desktop?'Mobil siteye dön':'Masaüstü sitesini iste',act(()=>run('desktop'))),item('print','Yazdır',act(()=>run('print')))])}
+
+// ---- sekmeler
+function switcher(){run('snapshot');let priv=cur.private;const seg=h('div',{className:'seg'}),grid=h('div',{className:'tabs'}),body=h('div',{className:'body'},grid);
+ const el=h('section',{className:'page','aria-label':'Sekmeler'},h('div',{className:'head'},seg),body,h('div',{className:'foot'},h('button',{on:()=>confirmSheet(priv?'Tüm gizli sekmeler kapatılsın mı?':'Tüm sekmeler kapatılsın mı?',priv?'':'Sabitlenen sekmeler açık kalır.','Tümünü kapat',()=>run('tabCloseAll',{private:priv}))},'Tümünü kapat'),h('button',{'aria-label':'Yeni sekme',on:()=>{closeAll();newTab('',{private:priv})}},ic('plus')),h('button',{on:()=>close(l)},'Bitti')));
+ let key='';const paint=()=>{const list=S.tabs.filter(t=>t.private===priv),k=JSON.stringify([priv,S.active,S.tabs.map(t=>[t.id,t.title,t.url,t.pinned,t.icon])]);if(k===key)return;key=k;
+  seg.replaceChildren(...[[false,'Sekmeler'],[true,'Gizli']].map(([p,t])=>h('button',{className:p===priv?'on':'',on:()=>{priv=p;paint()}},t+' '+S.tabs.filter(x=>x.private===p).length)));
+  grid.replaceChildren(...list.map(t=>{const title=t.title||(t.url?host(t.url):'Yeni sekme'),shot=h('div',{className:'shot'});shots[t.id]&&t.url?shot.style.backgroundImage='url('+shots[t.id]+')':shot.append(t.url?host(t.url):mark());
+   return h('div',{className:'card '+(t.id===S.active?'on':''),'data-id':t.id,role:'button',tabIndex:0,'aria-label':title,on:()=>{closeAll();run('tabSelect',{id:t.id})}},h('header',{},t.pinned?ic('pin'):fav({...t,title}),h('span',{},title),!t.pinned&&h('button',{'aria-label':'Sekmeyi kapat',on:e=>{e.stopPropagation();delete shots[t.id];run('tabClose',{id:t.id})}},ic('x'))),shot)}),...(!list.length?[h('p',{className:'empty'},'Açık gizli sekme yok.')]:[]))};
+ sortable(grid,'.card',ids=>{key='';run('tabOrder',{ids:[...ids,...S.tabs.filter(t=>t.private!==priv).map(t=>t.id)]})},id=>{const t=S.tabs.find(x=>x.id===id),a=(c)=>act(()=>run(c,{id}));sheet(h('h2',{},t.title||host(t.url)||'Yeni sekme'),item('pin',t.pinned?'Sabitlemeyi kaldır':'Sabitle',a('tabPin')),item('copy','Çoğalt',a('tabDuplicate'),{off:!t.url}),item('reload','Yenile',a('reload'),{off:!t.url}),item('x','Diğer sekmeleri kapat',a('tabCloseOthers')),item('trash','Kapat',a('tabClose'),{bad:1}))});
+ const l=open(el,{state:paint,thumb:()=>{key='';paint()}});paint();grid.querySelector('.on')?.scrollIntoView({block:'nearest'})}
+
+// ---- formlar ve yer imleri
+function form(title,fields,save,extra){const err=h('div',{className:'err',role:'alert'}),ins={};const els=fields.map(([k,l,v,type])=>h('label',{},l,ins[k]=Array.isArray(type)?h('select',{},type.map(([a,b])=>h('option',{value:a,selected:String(a)===String(v??'')},b))):h('input',{type:type==='url'?'url':'text',value:v||'',autocapitalize:type==='url'?'off':'sentences',autocomplete:'off'})));
+ const l=sheet(h('h2',{},title),els,err,h('div',{className:'btns'},h('button',{className:'btn alt',on:()=>close(l)},'Vazgeç'),h('button',{className:'btn',on:()=>save(Object.fromEntries(Object.entries(ins).map(([k,i])=>[k,i.value]))).then(()=>close(l),e=>err.textContent=String(e))},'Kaydet'),extra&&h('button',{className:'btn bad',on:()=>{close(l);extra[1]()}},extra[0])))}
+const loadBm=()=>run('bmList').then(b=>{if(b){bms=b;S&&render();layers.forEach(l=>l.bm&&l.bm())}});
+function bmForm(b,known){form(known?'Yer imini düzenle':'Yer imi ekle',[['title','Sayfa adı',b.title],['url','Adres',b.url,'url'],['folder','Klasör',b.folder,[['','Yer imleri'],...bms.folders.map(f=>[f.id,f.name])]]],
+ v=>call('bmSave',{...v,id:b.id,folder:v.folder?+v.folder:null}).then(()=>{loadBm();run('state');INHO.toast('Yer imi kaydedildi')}),known&&['Sil',()=>run('bmDelete',{id:b.id}).then(()=>{loadBm();run('state')})])}
+async function editBookmark(){await loadBm();const b=bms.items.find(x=>x.id===S.bookmark);b?bmForm(b,true):bmForm({title:cur.title,url:cur.url})}
+function bookmarks(){let folder=null,q='';const l=page('Yer imleri'),find=h('input',{className:'find',type:'search',placeholder:'Yer imlerinde ara'}),list=h('div',{});
+ const folderForm=f=>form(f?'Klasörü düzenle':'Yeni klasör',[['name','Klasör adı',f?.name]],v=>call('folderSave',{...v,id:f?.id}).then(loadBm));
+ const paint=async()=>{const its=q?await run('bmSearch',{q})||[]:bms.items.filter(b=>b.folder===folder),f=bms.folders.find(x=>x.id===folder);if(folder&&!f)folder=null;
+  list.replaceChildren(...[f&&!q&&h('div',{className:'row'},btn('back','Geri',()=>{folder=null;paint()}),h('span',{className:'t'},h('b',{},f.name)),btn('edit','Klasörü düzenle',()=>folderForm(f)),btn('trash','Klasörü sil',()=>confirmSheet(f.name+' silinsin mi?','İçindeki yer imleri de silinir.','Sil',()=>run('folderDelete',{id:f.id}).then(()=>{folder=null;loadBm();run('state')})))),
+   ...(!f&&!q?bms.folders.map(x=>h('button',{className:'row',on:()=>{folder=x.id;paint()}},ic('folder'),h('span',{className:'t'},h('b',{},x.name)),h('time',{},bms.items.filter(b=>b.folder===x.id).length))):[]),
+   h('div',{className:'bms'},its.map(b=>h('div',{className:'row','data-id':b.id,on:()=>go(b.url)},fav(b),h('span',{className:'t'},h('b',{},b.title),h('i',{},b.url)),btn('edit','Düzenle',e=>{e.stopPropagation();bmForm(b,true)})))),
+   !its.length&&(q||f||!bms.folders.length)&&h('p',{className:'empty'},q?'Eşleşen yer imi yok.':f?'Bu klasör boş.':'Henüz yer imi yok. Bir sayfadayken adres çubuğundaki yıldıza dokun.')].filter(Boolean));
+  const box=list.querySelector('.bms');sortable(box,'.row',ids=>run('bmOrder',{ids}).then(loadBm),id=>{const b=bms.items.find(x=>x.id===id);sheet(h('h2',{},b.title),item('tabs','Yeni sekmede aç',act(()=>{closeAll();newTab(b.url)})),item('mask','Gizli sekmede aç',act(()=>{closeAll();newTab(b.url,{private:true})})),item('edit','Düzenle',act(()=>bmForm(b,true))),item('trash','Sil',act(()=>run('bmDelete',{id}).then(()=>{loadBm();run('state')})),{bad:1}))})};
+ find.oninput=()=>{q=find.value.trim();paint()};const file=h('input',{type:'file',accept:'.html,.htm,text/html',hidden:true});file.onchange=async()=>{const f=file.files[0];if(!f)return;const n=await run('bmImport',{html:await f.text()});if(n!=null){INHO.toast(n?n+' yer imi eklendi':'Eklenecek yeni yer imi bulunamadı');loadBm()}file.value=''};
+ l.body.append(find,list,h('div',{className:'sec'},'İşlemler'),item('folder','Yeni klasör',()=>folderForm()),item('down','HTML dosyasından içe aktar',()=>file.click()),item('share','HTML olarak dışa aktar',()=>native?run('bmShare'):run('bmExport')),file);l.bm=paint;loadBm()}
+
+// ---- geçmiş
+function clearHistory(after){const H=36e5,opt=[['Son bir saat',H],['Son 24 saat',24*H],['Son 7 gün',168*H],['Tüm zamanlar',0]];sheet(h('h2',{},'Geçmişi temizle'),opt.map(([t,ms])=>item('trash',t,act(()=>run('histClear',{since:ms?Date.now()-ms:0}).then(()=>{INHO.toast('Geçmiş temizlendi');after&&after()})),{bad:!ms})))}
+function history_(){let q='',off=0,sel=null,day='',busy=0,end=0;const l=page('Geçmiş',h('button',{on:()=>{sel=sel?null:new Set;reset()}},'Seç')),find=h('input',{className:'find',type:'search',placeholder:'Geçmişte ara'}),list=h('div',{}),del=h('button',{className:'btn bad',hidden:true,on:()=>run('histDelete',{ids:[...sel]}).then(()=>{sel=null;reset()})},'Seçilenleri sil');
+ const D=new Intl.DateTimeFormat('tr',{day:'numeric',month:'long',weekday:'long'}),T=new Intl.DateTimeFormat('tr',{hour:'2-digit',minute:'2-digit'});
+ const name=d=>{const a=new Date(d).toDateString();return a===new Date().toDateString()?'Bugün':a===new Date(Date.now()-864e5).toDateString()?'Dün':D.format(d)};
+ const more=async()=>{if(busy||end)return;busy=1;const r=await run('histList',{q,offset:off})||[];off+=r.length;end=r.length<100;
+  for(const x of r){const n=name(x.at);if(n!==day){day=n;list.append(h('div',{className:'sec'},n))}const box=sel&&h('span',{className:'sw'});
+   const row=h('div',{className:'row',role:'button',on:()=>{if(sel){sel.has(x.id)?sel.delete(x.id):sel.add(x.id);box.classList.toggle('on',sel.has(x.id));del.hidden=!sel.size}else go(x.url)}},fav(x),h('span',{className:'t'},h('b',{},x.title||host(x.url)),h('i',{},host(x.url)+(x.count>1?', '+x.count+' ziyaret':''))),h('time',{},T.format(x.at)),sel?box:btn('x','Kaydı sil',e=>{e.stopPropagation();run('histDelete',{ids:[x.id]});row.remove();off--}));list.append(row)}
+  if(!off)list.append(h('p',{className:'empty'},q?'Eşleşen kayıt yok.':'Geçmiş boş. Gizli sekmede açtığın sayfalar burada görünmez.'));busy=0};
+ const reset=()=>{off=end=0;day='';del.hidden=true;l.head.children[1].textContent=sel?'Vazgeç':'Seç';list.replaceChildren();more()};
+ let t;find.oninput=()=>{q=find.value.trim();clearTimeout(t);t=setTimeout(reset,150)};l.body.onscroll=()=>{if(l.body.scrollTop+l.body.clientHeight>l.body.scrollHeight-400)more()};
+ l.body.append(find,del,item('trash','Geçmişi temizle',()=>clearHistory(reset),{bad:1}),list);more()}
+
+// ---- indirmeler
+const size=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':b>=1e3?Math.round(b/1e3)+' KB':b+' B';
+const left=s=>s<60?Math.ceil(s)+' sn kaldı':s<3600?Math.ceil(s/60)+' dk kaldı':Math.floor(s/3600)+' sa '+Math.ceil(s%3600/60)+' dk kaldı';
+const ST={paused:'Duraklatıldı',failed:'İndirilemedi',canceled:'İptal edildi'};
+function downloads(){const l=page('İndirmeler'),list=h('div',{});l.body.append(list);let rows=[];
+ const info=d=>{const p=live[d.id];if(d.status==='done')return size(d.done)+', indirildi';if(d.status!=='active')return ST[d.status]||'';if(!p)return'Başlıyor';const pc=p.total?Math.floor(p.done/p.total*100)+'%, ':'';return pc+size(p.done)+(p.total?' / '+size(p.total):'')+(p.speed>0?', '+size(Math.round(p.speed))+'/sn'+(p.total?', '+left((p.total-p.done)/p.speed):''):'')};
+ const paint=()=>list.replaceChildren(...rows.map(d=>{const t=h('i',{},info(d)),m=h('div',{});const el=h('div',{className:'row'},ic('file'),h('span',{className:'t'},h('b',{},d.name),t,d.status==='active'&&h('div',{className:'meter'},m)),
+   d.status==='active'&&btn('pause','Duraklat',()=>run('dlPause',{id:d.id})),d.status==='paused'&&btn('play','Devam ettir',()=>run('dlResume',{id:d.id})),/active|paused/.test(d.status)?btn('x','İptal et',()=>run('dlCancel',{id:d.id})):[d.status==='done'&&btn('share','Aç veya paylaş',()=>run('dlOpen',{id:d.id})),d.status!=='done'&&d.url&&btn('reload','Yeniden indir',()=>go(d.url)),btn('trash','Kaldır',()=>rm(d))]);
+   el.up=()=>{t.textContent=info(d);const p=live[d.id];if(p?.total)m.style.width=p.done/p.total*100+'%'};el.up();return el}),...(!rows.length?[h('p',{className:'empty'},'Henüz indirme yok. İndirdiğin dosyalar iPhone’un Dosyalar uygulamasında, INHO klasöründe durur.')]:[]));
+ const rm=d=>sheet(h('h2',{},d.name),item('x','Yalnızca listeden kaldır',act(()=>run('dlRemove',{id:d.id}).then(load))),d.status==='done'&&item('trash','Dosyayı da sil',act(()=>run('dlRemove',{id:d.id,file:true}).then(load)),{bad:1}));
+ const load=()=>run('dlList').then(r=>{rows=r||[];paint()});l.downloads=load;l.progress=()=>[...list.children].forEach(e=>e.up&&e.up());load()}
+
+// ---- ayarlar
+const set=(key,value)=>run('set',{key,value}).then(()=>native&&run('state'));
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=new Image;m.onload=()=>{const k=Math.min(1,1600/Math.max(m.width,m.height)),c=h('canvas',{width:m.width*k|0,height:m.height*k|0});c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};m.onerror=no;m.src=u})}
+function settings(){const l=page('Ayarlar'),b=l.body;
+ const seg=(k,o)=>h('div',{className:'row'},h('div',{className:'seg'},o.map(([v,t])=>h('button',{className:S.settings[k]===v?'on':'',on:()=>set(k,v)},t)))),tog=(k,t,d)=>h('button',{className:'row',role:'switch','aria-checked':S.settings[k]==='1',on:()=>set(k,S.settings[k]==='1'?'0':'1')},h('span',{className:'t'},h('b',{},t),d&&h('i',{},d)),h('span',{className:'sw '+(S.settings[k]==='1'?'on':'')}));
+ const nav=(t,d,f)=>h('button',{className:'row',on:f},h('span',{className:'t'},h('b',{},t),d&&h('i',{},d)),ic('fwd')),sec=t=>h('div',{className:'sec'},t);
+ const clear=(what,t,p)=>()=>confirmSheet(t,p,'Temizle',()=>run('clearData',{what}).then(()=>INHO.toast('Temizlendi')));
+ const img=h('input',{type:'file',accept:'image/*',hidden:true});img.onchange=async()=>{const f=img.files[0];img.value='';if(!f)return;try{bg=await shrink(f);await call('set',{key:'bgImage',value:bg});set('bg','image')}catch{INHO.toast('Bu görsel açılamadı.')}};
+ let key='',about={};const paint=()=>{const k=JSON.stringify([S.settings,about,dark.matches]);if(k===key)return;key=k;const s=S.settings,y=b.scrollTop;b.replaceChildren(...[
+  sec('Genel'),tog('restore','Önceki oturumu geri yükle','Uygulama açılınca sekmelerin geri gelir'),nav('Ana sayfa',s.home?host(s.home):'Yeni sekme sayfası',()=>form('Ana sayfa',[['value','Adres (boş bırakırsan yeni sekme açılır)',s.home,'url']],async v=>{if(v.value.trim()&&!/\S\.\S/.test(v.value))throw'Geçerli bir adres yaz.';await call('set',{key:'home',value:v.value.trim()});native&&run('state')})),
+  sec('Görünüm'),seg('theme',[['system','Sistem'],['light','Açık'],['dark','Koyu']]),
+  h('div',{className:'row'},h('span',{className:'t'},h('b',{},'Vurgu rengi')),h('div',{className:'dots'},Object.entries(ACC).map(([n,c])=>h('button',{'aria-label':n,className:(s.accent||'mavi')===n?'on':'',on:()=>set('accent',n==='mavi'?'':n)},h('i',{style:{background:c[+dark.matches]}}))))),
+  tog('bar','Yer imleri çubuğu','Adres çubuğunun altında gösterilir'),
+  sec('Yeni sekme arka planı'),h('div',{className:'row'},h('div',{className:'seg'},[['default','INHO'],['color','Düz renk'],['image','Görsel']].map(([v,t])=>h('button',{className:s.bg===v?'on':'',on:()=>v==='image'?img.click():set('bg',v)},t)))),
+  s.bg==='color'&&h('div',{className:'row'},h('span',{className:'t'},h('b',{},'Arka plan rengi')),h('div',{className:'dots'},['#2B3A55','#1F4D43','#5A3A2E','#4A2C4F','#33373D'].map(c=>h('button',{'aria-label':c,className:s.bgColor===c?'on':'',on:()=>set('bgColor',c)},h('i',{style:{background:c}}))))),img,
+  sec('Arama motoru'),seg('engine',[['google','Google'],['bing','Bing'],['duckduckgo','DuckDuckGo']]),
+  sec('Gizlilik ve güvenlik'),nav('Geçmişi temizle','',()=>clearHistory()),nav('Çerezleri temizle','Sitelerdeki oturumların kapanır',clear('cookies','Çerezler temizlensin mi?','Giriş yaptığın sitelerden çıkış yapılır.')),nav('Önbelleği temizle','Siteler ilk açılışta biraz yavaşlar',clear('cache','Önbellek temizlensin mi?','')),nav('Site verileri','Verisi olan siteleri gör ve sil',sites),
+  sec('İndirmeler'),h('div',{className:'row'},h('span',{className:'t'},h('b',{},'Kayıt yeri'),h('i',{},'Dosyalar uygulaması, INHO klasörü'))),
+  sec('Hakkında'),h('div',{className:'row',style:{minHeight:'76px'}},mark(),h('span',{className:'t'},h('b',{},'INHO '+(about.version||'')),h('i',{},about.ios?'WebKit, iOS '+about.ios:''))),nav('İzinler','Kamera, mikrofon ve konum izinleri iPhone Ayarları’nda',()=>run('iosSettings')),nav('Lisanslar','',licenses)].filter(Boolean));b.scrollTop=y};
+ l.state=paint;paint();if(native)call('about').then(a=>{about=a;paint()})}
+function sites(){const l=page('Site verileri'),list=h('div',{},h('p',{className:'empty'},'Yükleniyor'));l.body.append(list);const load=()=>call('siteList').then(r=>list.replaceChildren(...(r.length?r.map(n=>h('div',{className:'row'},h('span',{className:'t'},h('b',{},n)),btn('trash',n+' verilerini sil',()=>run('siteDelete',{name:n}).then(load)))):[h('p',{className:'empty'},'Kayıtlı site verisi yok.')])),()=>list.replaceChildren(h('p',{className:'empty'},'Site verileri okunamadı.')));load()}
+function licenses(){const l=page('Lisanslar');l.body.append(h('p',{className:'empty',style:{padding:'8px 0'}},'INHO şu açık kaynak projeleri kullanır:'),...[['objc2, block2 ve Apple bağlayıcıları','MIT, Apache 2.0 veya Zlib'],['rusqlite','MIT'],['SQLite','Kamu malı'],['serde, serde_json','MIT veya Apache 2.0'],['url, idna','MIT veya Apache 2.0'],['ICU4X','Unicode 3.0']].map(([a,b])=>h('div',{className:'row'},h('span',{className:'t'},h('b',{},a),h('i',{},b)))))}
+
+addEventListener('gesturestart',e=>e.preventDefault());
+run('state').then(()=>{loadBm();run('bgImage').then(v=>{bg=v||'';S&&render()})});
+</script>
+</body>
+</html>

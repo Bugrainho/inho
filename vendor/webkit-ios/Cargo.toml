@@ -1,0 +1,60 @@
+# objc2-web-kit 0.3.2 (Zlib OR Apache-2.0 OR MIT) - iOS icin uyarlanmis parca.
+# Ozgun paket WKWebView'u yalnizca macOS'ta (NSView) tanimliyor; burada ust sinif UIView.
+[package]
+name = "objc2-web-kit"
+version = "0.3.2"
+edition = "2021"
+license = "Zlib OR Apache-2.0 OR MIT"
+
+[features]
+default = ["std","alloc","bitflags","block2","objc2-core-foundation","WKBackForwardList","WKBackForwardListItem","WKContentRuleList","WKContentRuleListStore","WKContentWorld","WKDownload","WKDownloadDelegate","WKError","WKFrameInfo","WKFindConfiguration","WKFindResult","WKHTTPCookieStore","WKNavigation","WKNavigationAction","WKNavigationDelegate","WKNavigationResponse","WKPDFConfiguration","WKPreferences","WKProcessPool","WKScriptMessage","WKScriptMessageHandler","WKSecurityOrigin","WKSnapshotConfiguration","WKUIDelegate","WKURLSchemeHandler","WKURLSchemeTask","WKUserContentController","WKUserScript","WKWebView","WKWebViewConfiguration","WKWebpagePreferences","WKWebsiteDataRecord","WKWebsiteDataStore","WKWindowFeatures"]
+std = []
+alloc = []
+bitflags = []
+block2 = []
+objc2-core-foundation = []
+WKBackForwardList = []
+WKBackForwardListItem = []
+WKContentRuleList = []
+WKContentRuleListStore = []
+WKContentWorld = []
+WKDownload = []
+WKDownloadDelegate = []
+WKError = []
+WKFrameInfo = []
+WKFindConfiguration = []
+WKFindResult = []
+WKHTTPCookieStore = []
+WKNavigation = []
+WKNavigationAction = []
+WKNavigationDelegate = []
+WKNavigationResponse = []
+WKPDFConfiguration = []
+WKPreferences = []
+WKProcessPool = []
+WKScriptMessage = []
+WKScriptMessageHandler = []
+WKSecurityOrigin = []
+WKSnapshotConfiguration = []
+WKUIDelegate = []
+WKURLSchemeHandler = []
+WKURLSchemeTask = []
+WKUserContentController = []
+WKUserScript = []
+WKWebView = []
+WKWebViewConfiguration = []
+WKWebpagePreferences = []
+WKWebsiteDataRecord = []
+WKWebsiteDataStore = []
+WKWindowFeatures = []
+
+[dependencies]
+objc2 = { version = "0.6", features = ["std"] }
+block2 = "0.6"
+bitflags = "2"
+objc2-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-ui-kit = "0.3"
+
+[lints.rust]
+unexpected_cfgs = "allow"

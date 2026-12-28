@@ -1,0 +1,54 @@
+name: iPhone
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+concurrency: { group: ios, cancel-in-progress: true }
+permissions: { contents: read }
+env: { IPHONEOS_DEPLOYMENT_TARGET: '16.0', CARGO_TERM_COLOR: never }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ios-${{ hashFiles('Cargo.lock') }}
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - name: Çekirdek testleri
+        run: cargo test -p inho-core --locked
+      - name: iPhone uygulaması
+        run: |
+          cargo build -p inho --release --locked --target aarch64-apple-ios
+          ./bundle.sh target/aarch64-apple-ios/release/inho out/Payload iPhoneOS
+          cd out && zip -qr INHO.ipa Payload && ls -l INHO.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: INHO-ipa, path: out/INHO.ipa }
+      - name: Simülatörde aç
+        timeout-minutes: 20
+        run: |
+          mkdir -p shots
+          cargo build -p inho --locked --target aarch64-apple-ios-sim
+          ./bundle.sh target/aarch64-apple-ios-sim/debug/inho out/sim iPhoneSimulator
+          codesign -s - --force out/sim/INHO.app
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" out/sim/INHO.app
+          alive() { xcrun simctl spawn "$ID" launchctl list | grep -q com.inho.browser; }
+          xcrun simctl launch --stderr="$PWD/shots/1.log" "$ID" com.inho.browser; sleep 15
+          xcrun simctl io "$ID" screenshot shots/1-baslangic.png; alive
+          SIMCTL_CHILD_INHO_URL=https://tr.wikipedia.org xcrun simctl launch --terminate-running-process --stderr="$PWD/shots/2.log" "$ID" com.inho.browser; sleep 25
+          xcrun simctl io "$ID" screenshot shots/2-wikipedia.png; alive
+          # oturum geri yükleme: adres verilmeden açılınca aynı sayfa gelmeli
+          xcrun simctl launch --terminate-running-process "$ID" com.inho.browser; sleep 20
+          xcrun simctl io "$ID" screenshot shots/3-oturum.png; alive
+      - if: always()
+        run: mkdir -p shots; cp ~/Library/Logs/DiagnosticReports/inho* shots/ 2>/dev/null || true; cat shots/*.log 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ekran-goruntuleri, path: shots }
