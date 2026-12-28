@@ -5,13 +5,13 @@ on:
     paths-ignore: ['**.md']
   workflow_dispatch:
     inputs:
-      runner: { description: 'Mac türü', default: macos-latest }
+      runner: { description: 'Mac türü', default: macos-15 }
 concurrency: { group: 'ios-${{ inputs.runner || github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 env: { IPHONEOS_DEPLOYMENT_TARGET: '16.0', CARGO_TERM_COLOR: never }
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +49,22 @@ jobs:
           # oturum geri yükleme: adres verilmeden açılınca aynı sayfa gelmeli
           xcrun simctl launch --terminate-running-process "$ID" com.inho.browser; sleep 20
           xcrun simctl io "$ID" screenshot shots/3-oturum.png; alive
+      - name: İndirme, gizli mod ve hata denemesi
+        timeout-minutes: 6
+        run: |
+          python3 ci/server.py & 
+          ID=$(xcrun simctl list devices booted -j | python3 -c "import json,sys;print([x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v][0])")
+          SIMCTL_CHILD_INHO_JS="$(cat ci/senaryo.js)" xcrun simctl launch --terminate-running-process --stderr="$PWD/shots/4.log" "$ID" com.inho.browser
+          for i in $(seq 10 45); do sleep 1.6; xcrun simctl io "$ID" screenshot --type=jpeg shots/s-$i.jpg >/dev/null 2>&1 || true; done
+          cat shots/istekler.txt
+          ls -l "$(xcrun simctl get_app_container "$ID" com.inho.browser data)/Documents"
+          xcrun simctl spawn "$ID" launchctl list | grep com.inho.browser
+          grep -qF '/normal2 [kim=normal]' shots/istekler.txt
+          grep -qxF '/gizli1 []' shots/istekler.txt
+          grep -qF '/gizli2 [kim=gizli]' shots/istekler.txt
+          grep -qxF '/gizli3 []' shots/istekler.txt
+          grep -qF '/bitti [kim=normal]' shots/istekler.txt
+          test "$(stat -f %z "$(xcrun simctl get_app_container "$ID" com.inho.browser data)/Documents/deneme dosyasi.pdf")" = 200000
       - if: always()
         run: mkdir -p shots; cp ~/Library/Logs/DiagnosticReports/inho* shots/ 2>/dev/null || true; cat shots/*.log 2>/dev/null || true
       - if: always()

@@ -157,6 +157,9 @@ fn start(scene: &UIWindowScene, mtm: MainThreadMarker) {
     unsafe {
         let t = NSTimer::scheduledTimerWithTimeInterval_target_selector_userInfo_repeats(0.3, &delegate, sel!(tick:), None, true);
         t.setTolerance(0.1);
+        // yalnızca deneme derlemesinde: otomatik senaryo (ci/senaryo.js)
+        #[cfg(debug_assertions)]
+        NSTimer::scheduledTimerWithTimeInterval_target_selector_userInfo_repeats(4.0, &delegate, sel!(scenario:), None, false);
     }
 }
 
@@ -595,6 +598,9 @@ define_class!(
         }
         #[unsafe(method(tick:))]
         fn tick(&self, _t: &NSTimer) { if let Some(a) = app() { a.poll() } }
+        #[cfg(debug_assertions)]
+        #[unsafe(method(scenario:))]
+        fn scenario(&self, _t: &NSTimer) { if let (Some(a), Ok(js)) = (app(), std::env::var("INHO_JS")) { a.js(&js) } }
         #[unsafe(method(pulled:))]
         fn pulled(&self, c: &UIRefreshControl) {
             c.endRefreshing();

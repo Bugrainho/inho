@@ -2,7 +2,7 @@
 
 Rust ile yazılmış iPhone tarayıcısı. iOS 16 ve üzeri gerekir. Sayfaları iPhone'un kendi motoru (WebKit) gösterir.
 
-> **Durum: 0.1.0, ilk deneme sürümü.** Gerçek iPhone'da henüz denenmedi.
+> **Durum: 0.1.0, ilk deneme sürümü.** GitHub'daki sanal iPhone'da çalışıyor, gerçek iPhone'da henüz denenmedi.
 
 ## Telefona yükleme
 
