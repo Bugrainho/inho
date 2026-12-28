@@ -1,4 +1,4 @@
-(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),U='http://localhost:8123',nav=async p=>{await run('nav',{input:U+p});await w(2500)};
+(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),U='http://localhost:8123',nav=async p=>{const t=Date.now();await run('nav',{input:U+p});await w(400);while(cur.loading&&Date.now()-t<30000)await w(200);await w(1200);INHO.toast(p+' '+(Date.now()-t-1200)+' ms');await w(900)};
 await nav('/normal');await nav('/normal2');
 await run('back');await w(2000);await run('forward');await w(1500);
 await nav('/dosya');await w(1500);downloads();await w(3000);closeAll();
