@@ -4,12 +4,14 @@ on:
     branches: [main, master]
     paths-ignore: ['**.md']
   workflow_dispatch:
-concurrency: { group: ios, cancel-in-progress: true }
+    inputs:
+      runner: { description: 'Mac türü', default: macos-latest }
+concurrency: { group: 'ios-${{ inputs.runner || github.ref }}', cancel-in-progress: true }
 permissions: { contents: read }
 env: { IPHONEOS_DEPLOYMENT_TARGET: '16.0', CARGO_TERM_COLOR: never }
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
